@@ -535,6 +535,45 @@ remote templates.
 - Milestones: Wiki published and verified; site locally updated; site not yet
   deployed, pending the maintainer's acceptance review.
 
+### 2026-11-29 update record
+
+- The maintainer provided an in-game `/rbr` screenshot confirming EP1
+  `Mop-up Operation #2` (`MU2`), EP2 `Penumbral Surge #1` (`PS1`) and EP4
+  `War of Limits 2` (`WoL2`). The planner validated the November 29 rotation,
+  Tracker transition and both MediaWiki render previews.
+- The publisher updated and read back both templates:
+  [current rotation revision 44419](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoad&oldid=44419)
+  (from `44328`) and
+  [Tracker revision 44420](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoadTracker&oldid=44420)
+  (from `44326`).
+- Before the purge, the public `Main Page` still displayed the previous rotation
+  and the `Ragol Boost Road` article still showed the previous Tracker state
+  (`LHP` and `SU6` current, `MU2` and `PS1` possible), while both templates
+  already rendered the updated state. MediaWiki `action=purge` returned
+  `purged: true` for all four titles (`Main Page`, `Ragol Boost Road`,
+  `Template:RagolBoostRoad`, `Template:RagolBoostRoadTracker`). Fresh requests
+  then confirmed `29 November 2026` and the three quests on `Main Page` and
+  `Template:RagolBoostRoad`, and all 58 rendered Tracker states on both
+  `Ragol Boost Road` and `Template:RagolBoostRoadTracker` matched the plan
+  (`MU2`, `PS1`, `WoL2` current; 41 possible quests: EP1 19, EP2 11, EP4 11;
+  14 unavailable).
+- The site snapshot was regenerated with `build_rbr_data.py --require-current`
+  from the verified revisions (current rotation `44419`, Tracker `44420`). All
+  58 quests' extracted data, boost rules and 5 random-spawn warnings are
+  unchanged; `War of Limits 4`'s Wiki revision advanced from `42668` to `44414`
+  without changing its extracted data.
+- 56 RBR tests, the production build and 54 relevant browser tests passed
+  (home RBR cards and failure handling, Section ID icons, home language and
+  navigation). The build read the sibling `../dropcharts/i18n_names.json`
+  authority.
+- Milestones: Wiki published and verified; site locally updated; site not yet
+  deployed, pending the maintainer's acceptance review.
+- The maintainer accepted the result and approved deployment.
+- The full local release gate passed: locked dependency installation, zero
+  dependency vulnerabilities, all business tests, two identical production build
+  manifests, 24 CI smoke tests and all 6,339 browser tests with zero retries
+  (11.4 minutes for the full browser suite).
+
 ### 2026-09-14 home page release record
 
 - `548e78e` committed and released the home page tier, recommended ID and color

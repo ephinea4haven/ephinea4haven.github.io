@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-22T01:23:01.697202+00:00",
+  "generatedAt": "2026-11-29T00:08:36.486360+00:00",
   "sources": {
     "candidatePool": {
       "url": "https://wiki.pioneer2.net/w/Ragol_Boost_Road",
@@ -10,12 +10,12 @@
     "currentRotation": {
       "url": "https://wiki.pioneer2.net/w/Template:RagolBoostRoad",
       "pageId": 5184,
-      "revision": 44328
+      "revision": 44419
     },
     "tracker": {
       "url": "https://wiki.pioneer2.net/w/Template:RagolBoostRoadTracker",
       "pageId": 9413,
-      "revision": 44326
+      "revision": 44420
     }
   },
   "boosts": {
@@ -38,28 +38,28 @@
     "4": 14
   },
   "current": {
-    "week": "22 November 2026",
+    "week": "29 November 2026",
     "quests": [
       {
         "episode": 1,
-        "page": "Lost HELL PALLASCH",
-        "name": "Lost HELL PALLASCH",
-        "abbreviation": "LHP"
+        "page": "Mop-up Operation 2",
+        "name": "Mop-up Operation #2",
+        "abbreviation": "MU2"
       },
       {
         "episode": 2,
-        "page": "Sweep-up Operation 6",
-        "name": "Sweep-up Operation #6",
-        "abbreviation": "SU6"
+        "page": "Penumbral Surge 1",
+        "name": "Penumbral Surge #1",
+        "abbreviation": "PS1"
       },
       {
         "episode": 4,
-        "page": "War of Limits 4",
-        "name": "War of Limits 4",
-        "abbreviation": "WoL4"
+        "page": "War of Limits 2",
+        "name": "War of Limits 2",
+        "abbreviation": "WoL2"
       }
     ],
-    "expectedWeek": "22 November 2026",
+    "expectedWeek": "29 November 2026",
     "isFresh": true
   },
   "tracker": {
@@ -71,7 +71,6 @@
     "byEpisode": {
       "1": {
         "possible": [
-          "MU2",
           "MU3",
           "MU4",
           "SU1",
@@ -93,18 +92,18 @@
           "LIS"
         ],
         "current": [
-          "LHP"
+          "MU2"
         ],
         "unavailable": [
           "MU1",
-          "SR4"
+          "SR4",
+          "LHP"
         ]
       },
       "2": {
         "possible": [
           "SU5",
           "SU7",
-          "PS1",
           "PS2",
           "PS3",
           "PS4",
@@ -116,11 +115,12 @@
           "LDR"
         ],
         "current": [
-          "SU6"
+          "PS1"
         ],
         "unavailable": [
           "PW1",
           "PW3",
+          "SU6",
           "SU8",
           "AO3",
           "AO4",
@@ -132,7 +132,6 @@
       "4": {
         "possible": [
           "WoL1",
-          "WoL2",
           "WoL3",
           "WoL5",
           "NMU1",
@@ -145,9 +144,10 @@
           "SU14"
         ],
         "current": [
-          "WoL4"
+          "WoL2"
         ],
         "unavailable": [
+          "WoL4",
           "SU11"
         ]
       }
@@ -1427,7 +1427,7 @@
       "page": "War of Limits 4",
       "name": "War of Limits 4",
       "wikiUrl": "https://wiki.pioneer2.net/w/War_of_Limits_4",
-      "wikiRevision": 42668,
+      "wikiRevision": 44414,
       "category": "Extermination",
       "ultimateExperience": 130858,
       "ultimateExperienceRaw": null,
