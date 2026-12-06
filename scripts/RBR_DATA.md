@@ -574,6 +574,40 @@ remote templates.
   manifests, 24 CI smoke tests and all 6,339 browser tests with zero retries
   (11.4 minutes for the full browser suite).
 
+### 2026-12-06 update record
+
+- The maintainer provided an in-game `/rbr` screenshot confirming EP1
+  `Endless Nightmare #1` (`EN1`), EP2 `Penumbral Surge #4` (`PS4`) and EP4
+  `New Mop-Up Operation #1` (`NMU1`). The Wiki had already advanced both the
+  quests and Tracker, but its current template incorrectly said `5 December 2026`.
+- A read-only plan using the corrected UTC Sunday date verified all three quests,
+  all 58 Tracker states and both MediaWiki render previews as `already-current`.
+  The current template's date alone was corrected from revision `44547` to
+  [revision 44548](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoad&oldid=44548)
+  with conflict protection and post-edit readback. The already-correct
+  [Tracker revision 44546](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoadTracker&oldid=44546)
+  was left unchanged. The normal planner and publisher then both returned
+  `already-current` for `06 December 2026`.
+- Before cache refresh, the public `Main Page` still rendered the incorrect
+  December 5 RBR date. MediaWiki `action=purge` confirmed `purged: true` for
+  `Main Page`, `Ragol Boost Road` and both templates. Fresh public requests
+  confirmed the December 6 date and all three quests on the home page and
+  current template. Both the article and Tracker template rendered all 58 states
+  exactly as revision `44546`: `EN1`, `PS4` and `NMU1` current; 38 possible;
+  17 unavailable.
+- The site snapshot was regenerated with `build_rbr_data.py --require-current`
+  from current revision `44548` and Tracker revision `44546`. The 58 quest
+  records, boost rules and 5 existing random-spawn warnings are unchanged.
+  All 56 RBR tests, the production build and 54 relevant browser tests passed.
+- Milestones: Wiki published and publicly verified; site locally updated and
+  validated. The maintainer approved site deployment; Pages verification is
+  pending.
+- The first release gate found a moderate Terser advisory in the locked
+  `5.51.2` dependency. The direct dependency and lockfile were updated to
+  `5.51.4`. The full local release gate then passed: locked installation,
+  zero dependency vulnerabilities, all business tests, two identical
+  production build manifests, CI smoke tests and all 6,339 browser tests.
+
 ### 2026-09-14 home page release record
 
 - `548e78e` committed and released the home page tier, recommended ID and color
