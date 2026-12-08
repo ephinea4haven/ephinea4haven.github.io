@@ -35,7 +35,7 @@
               {
                 "type": "anyScript",
                 "maximumWarning": "250kB",
-                "maximumError": "300kB"
+                "maximumError": "310kB"
               }
             ]
           },

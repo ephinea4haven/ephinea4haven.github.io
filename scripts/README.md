@@ -7,6 +7,7 @@ are build inputs and are not copied into the published artifact.
 | Script | Responsibility |
 |---|---|
 | `build_site.mjs` | Generate, prerender, validate and atomically publish `_site`. |
+| `angular_chunk_budgets.mjs` | Identify the Angular main script from prerendered HTML and check its gzip budget separately from other chunks. |
 | `public_routes.mjs` | Resolve authored source references through `content/page-routes.json` and map public routes to directory-index documents. External origins are maintained separately in `content/external-systems.json`. |
 | `build_search.mjs` | Index rendered pages, maintained item aliases and archived event years for language-scoped Pagefind search. |
 | `dev_site.mjs` | Run Angular development serving, source watching, content regeneration and background search indexing. |

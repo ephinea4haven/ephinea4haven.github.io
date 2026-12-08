@@ -28,6 +28,7 @@
 - Follow `scripts/RBR_DATA.md`: validate the three quests with `plan_rbr_update.py`, publish the current rotation and Tracker through `publish_rbr_update.py`, verify the remote result, then regenerate the site snapshot with `build_rbr_data.py --require-current` and check that it matches the confirmed rotation. Leave an already-correct Wiki template unchanged.
 - Follow the public Wiki cache refresh SOP in `scripts/RBR_DATA.md`: verify the rendered Wiki home page, RBR article and both templates even when no template edit is needed. If source and display differ, purge the four pages and verify their rendered contents again; source revisions alone do not prove that the public pages are current.
 - Run the RBR tests, production build and relevant browser tests. Record the verified Wiki revisions and update outcome in `scripts/RBR_DATA.md`.
+- During each Sunday RBR update, review all open PRs for this repository. Prepare applicable updates and fixes locally on `master`, run `npm run release:prepare` against the combined final changes, and record which PRs are included or deferred with reasons. Leave the site release for the maintainer's acceptance under the Git workflow below.
 - Keep the publication states explicit: Wiki verified, site locally updated, and site deployed are separate milestones. Follow the acceptance and publication rules below before pushing or deploying; do not report both sites as updated while the site release is still pending.
 
 # Git Workflow

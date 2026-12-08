@@ -137,7 +137,7 @@ all source bytes and stop both servers.
 
 Every push to `master` runs the **Verify and deploy Pages** workflow. It installs
 locked dependencies, audits them, runs the business tests, builds the site once,
-and runs 20 critical browser smoke cases before deploying that exact artifact.
+and runs 24 critical browser smoke cases before deploying that exact artifact.
 Pull requests run the same checks without deploying. Before every approved push,
 `npm run release:prepare` must pass locally: it covers all CI quality checks,
 two reproducible builds and the full browser suite. The manual **Full

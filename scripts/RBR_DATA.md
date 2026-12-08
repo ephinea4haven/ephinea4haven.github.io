@@ -70,6 +70,14 @@ projection and the Ephinea Wiki candidate diff. Site data updates are not run by
 scheduled job. The two Ephinea Wiki templates can be updated explicitly by the
 locally authenticated publisher.
 
+During the Sunday RBR update, also inspect every open PR in this repository.
+Review dependency release notes, changed files and CI results; prepare applicable
+updates or fixes on local `master` alongside the site snapshot. Record included
+and deferred PR numbers with reasons in that week's update record. Run
+`npm run release:prepare` on the combined final changes before asking the
+maintainer to accept the site release. PR review does not authorize a push,
+merge or deployment; the Git workflow in `AGENTS.md` still applies.
+
 ## Automation status
 
 Read-only research and plan validation are complete:

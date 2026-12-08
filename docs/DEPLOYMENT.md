@@ -1,5 +1,27 @@
 # Deployment runbook
 
+## December 8, 2026 Dependabot updates — locally verified
+
+Six open dependency PRs were incorporated locally: #51 updates Angular build,
+CLI and SSR from 22.2.7 to 22.3.0 and the Angular framework packages from 22.2.6
+to 22.3.2; #52 updates parse5 from 8.1.0 to 8.1.1; #55 updates
+`actions/setup-node` from 7.1.0 to 7.2.0; #56 updates marked from 18.1.3 to
+18.4.0; #57 updates Playwright from 1.64.1 to 1.65.2; and #58 updates cborg
+from 6.2.1 to 7.0.0.
+
+Angular 22.3 changes the generated chunk layout. The prerendered HTML identifies
+the main script, which has its own 100,000-byte gzip limit; other chunks retain
+the 85,000-byte limit. The raw per-script limit is 310 kB, the initial raw bundle
+limit is 320 kB, and the shared JavaScript gzip ceiling is 1,054,000 bytes.
+The verified build measured the main script at 96,916 bytes gzip and shared
+JavaScript at 1,050,388 bytes gzip.
+Regression tests cover main-script identification and chunk limits.
+
+Local `npm run release:prepare` passed with zero audit vulnerabilities, all
+business tests, two reproducible production builds (5,905 routes and 138 event
+fragments), 24 smoke cases and 6,339 browser tests. This records local validation;
+the remote workflow and deployment have not yet been verified for these changes.
+
 ## November 6, 2026 droptable name removal, Ver names and dropcharts pin
 
 Repository paths no longer use the old `droptable` name. The tooling-only

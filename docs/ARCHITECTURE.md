@@ -655,7 +655,9 @@ The release gates cover:
   background selection, loaded JavaScript, request counts and deferred search assets;
 - per-chunk, per-route and aggregate gzip budgets, where a route counts every
   script its page references (including the page chunks it preloads) and
-  everything those scripts import statically. The aggregate budget covers the
+  everything those scripts import statically. The Angular main script identified
+  from the prerendered HTML has a 100,000-byte gzip limit; every other chunk has
+  an 85,000-byte limit. The aggregate budget covers the
   Chinese site and code shared by every edition; each translated edition (the
   chunks only its /en/ or /ja/ routes load) has its own budget, sized to the
   Chinese pages' own code plus headroom, so translating more pages does not
@@ -664,7 +666,8 @@ The release gates cover:
   its page chunk;
 - Angular's initial-bundle budget (320 KB raw error, 315 KB warning), which
   covers the framework, router, feature route table and the site-wide language
-  state that every page needs. Content pages (every language version) load their
+  state that every page needs. The raw per-script error limit is 310 KB for
+  Angular 22.3's combined main script. Content pages (every language version) load their
   route table lazily, so translating more pages doesn't grow the initial bundle;
 - Status calculation fixtures, exhaustive character/equipment compatibility and
   all material-plan presets;

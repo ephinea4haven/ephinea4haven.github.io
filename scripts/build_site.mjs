@@ -17,6 +17,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { parse } from 'parse5';
 import { isAngularInlineScript } from './angular_inline_scripts.mjs';
+import { angularChunkBudgetFailures, mainEntry } from './angular_chunk_budgets.mjs';
 import { buildSearch } from './build_search.mjs';
 import { contentRoute, routeDocument } from './public_routes.mjs';
 
@@ -198,6 +199,7 @@ async function installAngularApplication(pages) {
     if (!pages.some(page => relativeToRoot(page) === host)) pages.push(path.join(root, host));
   }
   const routeAssets = [];
+  let main;
   const monsters = JSON.parse(await readFile(path.join(root,'src/app/generated/monster-catalog/index.json'),'utf8'));
   for (const host of ['data/enemies.html', ...monsters.map(m=>`data/enemies/${m.id}.html`)]) {
     pageSet.add(host);
@@ -234,6 +236,9 @@ async function installAngularApplication(pages) {
       /((?:src|href)=")((?:chunk|main|styles)-[^"/]+\.(?:js|css))/g,
       '$1/assets/angular/$2',
     );
+    const routeMain = mainEntry(html);
+    if (main && main !== routeMain) throw new Error(`Angular main script differs across routes: ${route}`);
+    main = routeMain;
     routeAssets.push({
       route,
       files: [...html.matchAll(/(?:src|href)="\/assets\/angular\/([^"?]+\.js)/g)]
@@ -314,6 +319,7 @@ async function installAngularApplication(pages) {
     javascriptGzipBytes,
     localizedJavaScriptGzipBytes,
     chunks,
+    main,
     routes,
   };
 }
@@ -576,14 +582,7 @@ function enforceBudgets(manifest) {
       + `> ${budgets.maxInlineScriptBytes}`,
     );
   }
-  for (const chunk of manifest.angular.chunks) {
-    if (chunk.gzipBytes > budgets.maxAngularChunkGzipBytes) {
-      failures.push(
-        `Angular chunk gzip budget exceeded (${chunk.file}): ${chunk.gzipBytes} `
-        + `> ${budgets.maxAngularChunkGzipBytes}`,
-      );
-    }
-  }
+  failures.push(...angularChunkBudgetFailures(manifest.angular.chunks, manifest.angular.main, budgets));
   for (const route of manifest.angular.routes) {
     if (route.gzipBytes > budgets.maxAngularRouteGzipBytes) {
       failures.push(

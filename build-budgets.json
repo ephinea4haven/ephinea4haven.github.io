@@ -4,5 +4,6 @@
   "maxAngularChunkGzipBytes": 85000,
   "maxAngularRouteGzipBytes": 170000,
   "maxInlineScriptBytes": 132000,
-  "maxAngularHydrationBytesPerPage": 64000
+  "maxAngularHydrationBytesPerPage": 64000,
+  "maxAngularMainChunkGzipBytes": 100000
 }
