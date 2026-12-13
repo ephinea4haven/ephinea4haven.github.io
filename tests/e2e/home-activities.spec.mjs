@@ -2,6 +2,18 @@ import { test, expect } from '@playwright/test';
 
 test.use({ timezoneId: 'Asia/Shanghai' });
 
+test('the homepage highlights the latest Christmas guide and respects reduced motion', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-13T12:00:00Z'));
+  await page.goto('/');
+  const link = page.locator('.tag-links a.holiday-hot');
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', '/events/christmas/');
+  await expect.poll(() => link.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"HOT"');
+  await expect.poll(() => link.evaluate(element => getComputedStyle(element, '::after').animationName)).toBe('hot-badge-pulse');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => link.evaluate(element => getComputedStyle(element, '::after').animationIterationCount)).toBe('1');
+});
+
 for (const [date, activeId] of [
   ['2026-09-10T12:00:00Z', null],
   ['2027-08-20T12:00:00Z', null],

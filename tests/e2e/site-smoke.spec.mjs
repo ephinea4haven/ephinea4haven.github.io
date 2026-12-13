@@ -849,6 +849,16 @@ test('content-page relative links resolve within their source directory', async 
   }
 
   await page.goto('/events/');
+  await page.locator('.event-actions a[href="/events/christmas/?year=2026"]').click();
+  await expect(page).toHaveURL(/\/events\/christmas\/\?year=2026$/);
+  await expect(page.locator('#content')).toContainText('/eventbankpref');
+  await page.getByRole('link', { name: '查看往年刷图参考' }).click();
+  await expect(page).toHaveURL(/\/events\/christmas\/\?year=2026#xmas-farming-2026$/);
+  const farming = page.locator('#xmas-farming-2026');
+  await expect(farming.getByRole('row', { name: /CF2 · Christmas Fiasco/ })).toContainText('0.83');
+  await expect(farming.getByRole('row', { name: /SS1 · Solstice Snafu/ })).toContainText('0.23');
+
+  await page.goto('/events/');
   await page.locator('a[href="/events/christmas/?year=2025"]').first().click();
   await expect(page).toHaveURL(/\/events\/christmas\/\?year=2025$/);
 

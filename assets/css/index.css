@@ -1289,7 +1289,7 @@ a { color: inherit; }
     transform: translateY(-1px);
 }
 
-.tag-links a.holiday-active {
+.tag-links a:is(.holiday-active, .holiday-hot) {
     position: relative;
     padding-right: 52px;
     border-color: rgba(244, 114, 182, 0.55);
@@ -1300,7 +1300,7 @@ a { color: inherit; }
     animation: holiday-link-pulse 1.6s ease-in-out infinite alternate;
 }
 
-.tag-links a.holiday-active::after {
+.tag-links a:is(.holiday-active, .holiday-hot)::after {
     content: 'LIVE';
     position: absolute;
     right: 8px;
@@ -1318,7 +1318,13 @@ a { color: inherit; }
     box-shadow: 0 0 10px rgba(255, 77, 109, 0.7);
 }
 
-.tag-links a.holiday-active:hover {
+.tag-links a.holiday-hot:not(.holiday-active)::after {
+    content: 'HOT';
+    background: linear-gradient(135deg, #9f1239, #9a3412);
+    animation: hot-badge-pulse 1.6s ease-in-out infinite alternate;
+}
+
+.tag-links a:is(.holiday-active, .holiday-hot):hover {
     border-color: rgba(244, 114, 182, 0.85);
     background: linear-gradient(90deg, rgba(244, 114, 182, 0.26), rgba(192, 132, 252, 0.26));
 }
@@ -1416,6 +1422,10 @@ a { color: inherit; }
 
 @keyframes holiday-link-pulse {
     to { box-shadow: 0 0 26px rgba(244, 114, 182, 0.42); }
+}
+
+@keyframes hot-badge-pulse {
+    to { transform: translateY(-50%) scale(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
