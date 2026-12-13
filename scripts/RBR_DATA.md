@@ -616,6 +616,30 @@ remote templates.
   zero dependency vulnerabilities, all business tests, two identical
   production build manifests, CI smoke tests and all 6,339 browser tests.
 
+### 2026-12-13 update record
+
+- The maintainer provided an in-game `/rbr` screenshot confirming EP1
+  `Endless Nightmare #4` (`EN4`), EP2 `Penumbral Surge #2` (`PS2`) and EP4
+  `New Mop-Up Operation #4` (`NMU4`). The planner validated the December 13
+  rotation, all 58 Tracker states and both MediaWiki render previews.
+- The authenticated publisher returned `already-current`. The
+  [current rotation revision 44586](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoad&oldid=44586)
+  and [Tracker revision 44584](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoadTracker&oldid=44584)
+  required no edits.
+- The public home page and current template showed December 13 and the three
+  confirmed quests. The article and Tracker template both matched all 58
+  planned states, with 3 current, 35 possible and 20 unavailable. No cache
+  purge was needed.
+- The site snapshot was regenerated with `build_rbr_data.py --require-current`.
+  Its rotation, Tracker and source revisions match the reviewed plan. All 58
+  quest records, boost rules and five random-spawn warnings are unchanged.
+- The Sunday PR review found no open pull requests. The Wiki is publicly
+  verified and the site snapshot is updated locally. Site deployment is
+  pending the maintainer's acceptance.
+- The first local release check stopped at the dependency audit. The lockfile
+  was updated from `css-what` `8.0.0` to `8.1.0`, the patched version
+  allowed by both existing dependency ranges.
+
 ### 2026-09-14 home page release record
 
 - `548e78e` committed and released the home page tier, recommended ID and color
