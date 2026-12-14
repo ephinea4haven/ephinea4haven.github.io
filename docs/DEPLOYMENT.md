@@ -1,5 +1,19 @@
 # Deployment runbook
 
+## December 14, 2026 Christmas event guide
+
+The Chinese, English and Japanese 2026 Christmas archives and seasonal event
+indexes link to the [Ephinea event thread](https://www.pioneer2.net/community/threads/ephinea-christmas-2026-event-thread.34589/).
+The archives cover the four double-drop dates and the confirmed Christmas Fiasco
+rewards of 4, 11 and 4 Coal for Episodes I, II and IV. They distinguish player
+reports from the complete prize pools and retain the 2025 farming guide as a
+historical reference. The event end date, base drop rate, exchange costs and
+other quest reward amounts remain unconfirmed for 2026.
+
+Local `npm run release:prepare` passed with zero audit vulnerabilities, all
+business tests, two identical production build manifests (5,905 prerendered
+routes and 141 event fragments), 24 smoke tests and 6,340 browser tests.
+
 ## December 8, 2026 Dependabot updates — locally verified
 
 Six open dependency PRs were incorporated locally: #51 updates Angular build,
