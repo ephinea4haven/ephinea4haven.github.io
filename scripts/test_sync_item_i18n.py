@@ -52,6 +52,12 @@ class SyncItemTranslationsTest(unittest.TestCase):
         self.assertEqual(head.returncode, 0, "authority checkout is not a git repository")
         self.assertEqual(head.stdout.strip(), pins.pop(),
                          "local dropcharts checkout differs from the pinned CI revision")
+        committed = subprocess.run(
+            ["git", "-C", str(DEFAULT_AUTHORITY.parent), "show", f"HEAD:{DEFAULT_AUTHORITY.name}"],
+            capture_output=True, check=True,
+        )
+        self.assertTrue(DEFAULT_AUTHORITY.read_bytes() == committed.stdout,
+                        "local item-name authority contains uncommitted changes")
 
     def test_checked_in_dictionary_matches_authority(self) -> None:
         authority_bytes = DEFAULT_AUTHORITY.read_bytes()

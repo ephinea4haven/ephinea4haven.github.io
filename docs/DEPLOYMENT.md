@@ -63,6 +63,14 @@ Local verification of the final changes with `npm run release:prepare` passed:
 (5,905 prerendered routes, 138 event fragments), 24 smoke scenarios and 6,339
 browser tests, with the sibling dropcharts checkout at the pinned commit.
 
+## December 20, 2026 dropcharts pin
+
+Both verification workflows pin `4f648c6d8c17fc805ba458ccfd84b7efb09e487f`.
+This revision adds the DC `State/Maintenance` name and corrects DC and NGC
+drop tables. The site dictionary was regenerated from that published authority.
+Local authority checks compare the working file bytes against the pinned
+commit, so uncommitted authority changes cannot pass local release validation.
+
 ## November 1, 2026 dropcharts pin
 
 The November 1 release gate failed because the sibling `../dropcharts` checkout

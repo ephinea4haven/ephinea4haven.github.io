@@ -667,6 +667,21 @@ remote templates.
   smoke tests and all 6,340 browser tests with zero retries (11.2 minutes).
 - Wiki verification is complete. The site is updated locally, with deployment
   pending maintainer acceptance.
+- After maintainer approval, release run `50564162251` stopped in the item-name
+  test: the local authority had uncommitted changes despite its HEAD matching
+  the CI pin `e34d127`. The dictionary was regenerated from a clean checkout of
+  that commit, and the authority regression test now also checks the committed
+  file bytes. The maintainer then requested publication of dropcharts first.
+  Dropcharts commit `4f648c6d8c17fc805ba458ccfd84b7efb09e487f` includes the
+  `State/Maintenance` entry, and both Haven workflows pin that commit. The
+  dictionary was regenerated from this published revision.
+- Dropcharts Pages run `50565871799` passed and the live DC/NGC build was
+  verified. With the new authority pin, Haven's locked install, audit, business
+  tests, reproducible builds and 24 smoke tests passed. The final full browser
+  run passed 6,339 tests and timed out on the three-language price guide check.
+  That check and the intermittent Combo state check from the previous run each
+  passed three isolated runs with zero retries. The first full release gate
+  had already passed all 6,340 tests with identical production inputs.
 
 ### 2026-09-14 home page release record
 
