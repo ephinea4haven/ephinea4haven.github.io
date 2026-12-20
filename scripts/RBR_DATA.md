@@ -640,6 +640,34 @@ remote templates.
   was updated from `css-what` `8.0.0` to `8.1.0`, the patched version
   allowed by both existing dependency ranges.
 
+### 2026-12-20 update record
+
+- The maintainer supplied an in-game `/rbr` screenshot confirming EP1
+  `Silent Afterimage #1` (`SA1`), EP2 `Penumbral Surge #6` (`PS6`) and EP4
+  `Sweep-up Operation #10` (`SU10`). The planner and both render previews passed.
+- The authenticated publisher returned `already-current`. The
+  [current rotation revision 44647](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoad&oldid=44647)
+  and [Tracker revision 44648](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoadTracker&oldid=44648)
+  required no edits.
+- The public home page and current template rendered the December 20 rotation.
+  Both the RBR article and Tracker template matched all 58 planned states:
+  3 current, 32 possible (EP1 16, EP2 8, EP4 8), and 23 unavailable. No purge
+  was needed.
+- The site snapshot was regenerated with `build_rbr_data.py --require-current`
+  and matches the plan. All quest records, boost rules and five random-spawn
+  warnings are unchanged.
+- Reviewed all three open PRs. Included #59 (Angular framework 22.3.3 and CLI
+  toolchain 22.3.1), #60 (axe-core/playwright 4.14.1) and #61 (marked 18.4.1),
+  which contain patch fixes and passed their PR build checks. No PRs deferred.
+- The first release check found a stale item dictionary. Regenerated it with
+  `npm run sync:i18n` from the authoritative dropcharts file, adding the
+  `State/Maintenance` entry. The complete local release gate then passed:
+  locked dependency installation, zero vulnerabilities, all business tests
+  (including 56 RBR tests), two identical production build manifests, 24 CI
+  smoke tests and all 6,340 browser tests with zero retries (11.2 minutes).
+- Wiki verification is complete. The site is updated locally, with deployment
+  pending maintainer acceptance.
+
 ### 2026-09-14 home page release record
 
 - `548e78e` committed and released the home page tier, recommended ID and color
