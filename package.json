@@ -60,7 +60,7 @@
     "@parcel/watcher": "2.6.0",
     "@playwright/test": "1.65.2",
     "cborg": "7.0.0",
-    "marked": "18.4.1",
+    "marked": "18.4.2",
     "pagefind": "1.5.2",
     "parse5": "8.1.1",
     "rxjs": "7.8.2",
