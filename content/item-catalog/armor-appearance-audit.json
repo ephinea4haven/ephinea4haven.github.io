@@ -1157,14 +1157,15 @@
       "checkedAt": "2026-10-04"
     },
     "client": {
-      "file": "../bb-psov4/ref/original-psobb-client-source/src/Psobb.exe-05112026.c",
-      "sha256": "7d6fdae3cbc3398fe8a901f09c2fb85966cba9d798b089742bffe6e62930d54f",
+      "file": "../bb-psov4/clients/tethealla/Psobb.exe",
+      "sha256": "dd3d475916038e8e8e3f230cfad6d8d93a2976b1b42af0014413ff3b737c5535",
+      "recheckedAt": "2026-12-23",
       "functions": [
-        "init_item_armor_frame",
-        "on_equip_armor",
-        "unknown_check_armor_effects",
-        "ArmorFrameParticleEffectInit",
-        "InitializeWeaponAttackProperties_005e0828"
+        "005E0514 (JP 005E04F0)",
+        "005E0184 (JP 005E0160)",
+        "005E08A0 (JP 005E087C)",
+        "005E0FE8 (JP 005E0FC4)",
+        "005E0828 (JP 005E0804; case values from the executable jump table)"
       ]
     }
   }
