@@ -683,6 +683,37 @@ remote templates.
   passed three isolated runs with zero retries. The first full release gate
   had already passed all 6,340 tests with identical production inputs.
 
+### 2026-12-27 update record
+
+- The maintainer supplied an in-game `/rbr` screenshot confirming EP1
+  `Anomalous Ordeal #2` (`AO2`), EP2 `Lost DEMON'S RAILGUN` (`LDR`) and EP4
+  `War of Limits 1` (`WoL1`). The planner validated the December 27 rotation,
+  all 58 Tracker states and both MediaWiki render previews.
+- The publisher updated the current template from revision `44647` to
+  [revision 44665](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoad&oldid=44665)
+  and verified the readback. The already-correct
+  [Tracker revision 44664](https://wiki.pioneer2.net/index.php?title=Template:RagolBoostRoadTracker&oldid=44664)
+  required no edit.
+- The public Wiki home page initially still showed the December 20 rotation.
+  Cache purge returned `purged: true` for `Main Page`, `Ragol Boost Road` and
+  both templates. Fresh public requests confirmed the December 27 date and
+  all three quests on the home page and current template. The article and
+  Tracker template each matched all 58 planned states: 3 current, 29 possible
+  and 26 unavailable.
+- The site snapshot was regenerated with `build_rbr_data.py --require-current`
+  from the verified revisions. Its rotation and Tracker match the plan; all 58
+  quest records, boost rules and five existing random-spawn warnings are unchanged.
+- Reviewed all six open PRs and prepared their updates locally: #62 (Angular
+  build, CLI and SSR 22.3.2), #63 (Pages artifact action 5.0.1), #64 (cborg
+  7.0.1), #65 (Playwright 1.66.0), #66 (marked 18.4.2) and #67 (domutils
+  4.1.2 and dom-serializer 3.2.0). Each PR's CI passed; none was deferred.
+- The complete local release gate passed against the combined code and data
+  changes: locked dependency installation, zero audit vulnerabilities, all
+  business tests (including 56 RBR tests), two identical production builds,
+  24 CI smoke tests and all 6,340 browser tests with zero retries (9.0 minutes).
+- Wiki publication and public rendering are verified. The site is updated
+  locally; deployment awaits the maintainer's acceptance.
+
 ### 2026-09-14 home page release record
 
 - `548e78e` committed and released the home page tier, recommended ID and color

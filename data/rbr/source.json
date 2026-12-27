@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T00:59:48.056340+00:00",
+  "generatedAt": "2026-12-27T02:24:03.596065+00:00",
   "sources": {
     "candidatePool": {
       "url": "https://wiki.pioneer2.net/w/Ragol_Boost_Road",
@@ -10,12 +10,12 @@
     "currentRotation": {
       "url": "https://wiki.pioneer2.net/w/Template:RagolBoostRoad",
       "pageId": 5184,
-      "revision": 44647
+      "revision": 44665
     },
     "tracker": {
       "url": "https://wiki.pioneer2.net/w/Template:RagolBoostRoadTracker",
       "pageId": 9413,
-      "revision": 44648
+      "revision": 44664
     }
   },
   "boosts": {
@@ -38,28 +38,28 @@
     "4": 14
   },
   "current": {
-    "week": "20 December 2026",
+    "week": "27 December 2026",
     "quests": [
       {
         "episode": 1,
-        "page": "Silent Afterimage 1",
-        "name": "Silent Afterimage #1",
-        "abbreviation": "SA1"
+        "page": "Anomalous Ordeal 2",
+        "name": "Anomalous Ordeal #2",
+        "abbreviation": "AO2"
       },
       {
         "episode": 2,
-        "page": "Penumbral Surge 6",
-        "name": "Penumbral Surge #6",
-        "abbreviation": "PS6"
+        "page": "Lost DEMON'S RAILGUN",
+        "name": "Lost DEMON'S RAILGUN",
+        "abbreviation": "LDR"
       },
       {
         "episode": 4,
-        "page": "Sweep-up Operation 10",
-        "name": "Sweep-up Operation #10",
-        "abbreviation": "SU10"
+        "page": "War of Limits 1",
+        "name": "War of Limits 1",
+        "abbreviation": "WoL1"
       }
     ],
-    "expectedWeek": "20 December 2026",
+    "expectedWeek": "27 December 2026",
     "isFresh": true
   },
   "tracker": {
@@ -80,7 +80,6 @@
           "EN2",
           "EN3",
           "AO1",
-          "AO2",
           "SR1",
           "SR2",
           "SR3",
@@ -89,7 +88,7 @@
           "LIS"
         ],
         "current": [
-          "SA1"
+          "AO2"
         ],
         "unavailable": [
           "MU1",
@@ -97,6 +96,7 @@
           "EN1",
           "EN4",
           "SR4",
+          "SA1",
           "LHP"
         ]
       },
@@ -108,11 +108,10 @@
           "PS5",
           "AO5",
           "LSR",
-          "LBA",
-          "LDR"
+          "LBA"
         ],
         "current": [
-          "PS6"
+          "LDR"
         ],
         "unavailable": [
           "PW1",
@@ -122,6 +121,7 @@
           "PS1",
           "PS2",
           "PS4",
+          "PS6",
           "AO3",
           "AO4",
           "LCV",
@@ -131,7 +131,6 @@
       },
       "4": {
         "possible": [
-          "WoL1",
           "WoL3",
           "WoL5",
           "NMU2",
@@ -141,13 +140,14 @@
           "SU14"
         ],
         "current": [
-          "SU10"
+          "WoL1"
         ],
         "unavailable": [
           "WoL2",
           "WoL4",
           "NMU1",
           "NMU4",
+          "SU10",
           "SU11"
         ]
       }
