@@ -712,7 +712,11 @@ remote templates.
   business tests (including 56 RBR tests), two identical production builds,
   24 CI smoke tests and all 6,340 browser tests with zero retries (9.0 minutes).
 - Wiki publication and public rendering are verified. The site is updated
-  locally; deployment awaits the maintainer's acceptance.
+  locally. The maintainer approved publication, and commit `bbdb372` was
+  pushed to `master`. [Pages run 52053406167](https://github.com/ephinea4haven/ephinea4haven.github.io/actions/runs/52053406167)
+  passed both `build` and `deploy`, including all 24 CI smoke tests. A fresh
+  visit to the live home page confirmed `27 December 2026` and `AO2`, `LDR`,
+  `WoL1` in the RBR panel. Both Wiki and site are deployed and verified.
 
 ### 2026-09-14 home page release record
 
