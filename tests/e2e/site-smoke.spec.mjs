@@ -1497,17 +1497,21 @@ test('Angular price guide aligns all three editions without losing columns or pr
     })));
     expect(tables).toHaveLength(source.PRICE_DATA.length);
     for (const [index, section] of source.PRICE_DATA.entries()) {
-      expect(tables[index].headers).toHaveLength(section.headers.length);
-      expect(tables[index].rows).toHaveLength(section.data.length);
-      for (const [rowIndex, row] of section.data.entries()) {
-        expect(tables[index].rows[rowIndex]).toHaveLength(section.headers.length);
-        for (const [columnIndex, header] of section.headers.entries()) {
-          const value = row[header];
-          if (value == null || !/[a-z]/i.test(value) || value === 'N/A') {
-            expect(tables[index].rows[rowIndex][columnIndex].trim()).toBe(value ?? '-');
-          }
-        }
-      }
+      const cells = section.data.flatMap((row, rowIndex) => section.headers.flatMap((header, columnIndex) => {
+        const value = row[header];
+        return value == null || !/[a-z]/i.test(value) || value === 'N/A'
+          ? [{ rowIndex, columnIndex, value: value ?? '-' }]
+          : [];
+      }));
+      expect({
+        headerCount: tables[index].headers.length,
+        rowLengths: tables[index].rows.map(row => row.length),
+        values: cells.map(({ rowIndex, columnIndex }) => tables[index].rows[rowIndex]?.[columnIndex]?.trim()),
+      }).toEqual({
+        headerCount: section.headers.length,
+        rowLengths: section.data.map(() => section.headers.length),
+        values: cells.map(({ value }) => value),
+      });
     }
     const frames = tables[source.PRICE_DATA.findIndex(s => s.section === 'Frames')];
     expect(frames.rows.map(row => row[0].trim())).toEqual(language === 'zh'
